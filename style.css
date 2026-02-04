@@ -1,0 +1,284 @@
+:root {
+    /* Radiant Palette */
+    --text-main: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --glass-stroke: rgba(255, 255, 255, 0.15);
+    --glass-fill: rgba(255, 255, 255, 0.05);
+
+    /* Font */
+    --font-display: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-display);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    /* Animated Aurora Background */
+    background: linear-gradient(125deg, #2c0e37, #0f1020, #090a15, #120c2e);
+    background-size: 400% 400%;
+    animation: auroraFlow 20s ease infinite;
+    position: relative;
+}
+
+/* Enhancing the background with glowing orbs */
+body::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(255, 0, 150, 0.2), transparent 70%);
+    filter: blur(80px);
+    animation: floatOrb 15s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(0, 255, 200, 0.15), transparent 70%);
+    filter: blur(100px);
+    animation: floatOrb 20s ease-in-out infinite alternate-reverse;
+    z-index: -1;
+}
+
+@keyframes auroraFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, 50px);
+    }
+}
+
+/* Header & Search */
+header {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    background: var(--glass-fill);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 0.8rem;
+    padding-left: 1.5rem;
+    border-radius: 100px;
+    border: 1px solid var(--glass-stroke);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-container:hover,
+.input-container:focus-within {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.input-container input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1.1rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    width: 250px;
+}
+
+.input-container input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-container button {
+    background: white;
+    color: #0f1020;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 100px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-display);
+    transition: transform 0.2s ease;
+    margin-left: 0.5rem;
+}
+
+.input-container button:hover {
+    transform: scale(1.05);
+}
+
+/* Main Content */
+main {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.weather-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    animation: reveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Typography Hierarchy */
+.temperature {
+    font-size: 8rem;
+    font-weight: 100;
+    /* Thin */
+    line-height: 1;
+    letter-spacing: -3px;
+    margin-left: -0.5rem;
+    /* Optical alignment */
+    background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.6));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+.location-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.location {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.time {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.date-wrapper {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+}
+
+/* Weather Status */
+.weather-status {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.condition {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+}
+
+.icon img {
+    width: 100px;
+    height: 100px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+    animation: floatIcon 6s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .temperature {
+        font-size: 5.5rem;
+    }
+
+    .location {
+        font-size: 1.8rem;
+    }
+
+    header {
+        top: 20px;
+    }
+
+    .input-container {
+        padding: 0.6rem 0.6rem 0.6rem 1.2rem;
+    }
+
+    .input-container input {
+        width: 180px;
+    }
+}
